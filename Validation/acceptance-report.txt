@@ -1,0 +1,14 @@
+Tape acceptance checks - 2026-12-09 11:31:55 +08:00
+PASS real scene: controller, camera, UI, three textured Repeat materials wired
+PASS Cube material=0: fade, contact, 3 material swaps, tiling, detach, respawn, repeat-ready
+PASS Cube material=1: fade, contact, 3 material swaps, tiling, detach, respawn, repeat-ready
+PASS Cube material=2: fade, contact, 3 material swaps, tiling, detach, respawn, repeat-ready
+PASS Sphere material=0: fade, contact, 3 material swaps, tiling, detach, respawn, repeat-ready
+PASS Sphere material=1: fade, contact, 3 material swaps, tiling, detach, respawn, repeat-ready
+PASS Sphere material=2: fade, contact, 3 material swaps, tiling, detach, respawn, repeat-ready
+PASS Irregular material=0: fade, contact, 3 material swaps, tiling, detach, respawn, repeat-ready
+PASS Irregular material=1: fade, contact, 3 material swaps, tiling, detach, respawn, repeat-ready
+PASS Irregular material=2: fade, contact, 3 material swaps, tiling, detach, respawn, repeat-ready
+PASS box edge rejected; unsafe irregular regions checked by surface regression
+PASS total: 3 required targets x 3 material cycles; blocked requests=1440; geometry checkpoints=45
+Checks use actual scene assets and 20 ms state steps. Visual screenshots are a separate check; no claim of exhaustive arbitrary-surface support.

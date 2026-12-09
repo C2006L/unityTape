@@ -1,0 +1,6 @@
+Drag orientation checks
+PASS default grab/drag/release preserve orientation and visible curl; idle float pauses/resumes without rephasing
+PASS optional sway: diagonal motion capped at 3 degrees; release returns smoothly
+PASS 30/120 fps agree; depth-only movement does not trigger sway
+PASS repeated grabs, disable and animation handoff release hold cleanly
+PASS full three-target acceptance regression (cube, sphere, irregular) also passed

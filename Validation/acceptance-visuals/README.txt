@@ -1,0 +1,1 @@
+Real main-scene assets; focused validation camera and supplementary fill light. 9 final material images + 6 adhesion frames + 6 peeling frames. UI interaction is checked separately in acceptance-report.txt.

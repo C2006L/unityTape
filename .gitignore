@@ -1,0 +1,33 @@
+# Unity generated and local-only folders
+/[Ll]ibrary/
+/[Tt]emp/
+/[Oo]bj/
+/[Bb]uild/
+/[Bb]uilds/
+/[Ll]ogs/
+/[Uu]ser[Ss]ettings/
+/MemoryCaptures/
+/Recordings/
+/.vs/
+/.idea/
+/.vscode/
+
+# IDE and OS generated files
+*.csproj
+*.sln
+*.slnx
+*.user
+*.pidb
+*.booproj
+*.svd
+*.pdb
+*.opendb
+*.VC.db
+.DS_Store
+Thumbs.db
+sysinfo.txt
+
+# Temporary scenes made by the verification tools
+/Assets/__TapeAcceptance_*
+/Assets/__TapeVisual_*
+/Assets/__TapeDragTest_*
