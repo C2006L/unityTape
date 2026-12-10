@@ -59,12 +59,19 @@ public class TapeDragController : MonoBehaviour
             (EventSystem.current == null || !EventSystem.current.IsPointerOverGameObject());
         if (!previewShown) { if (placementLine != null) placementLine.enabled = false; return; }
         if (dragging) EndDrag();
+        bool fine=Input.GetKey(KeyCode.LeftShift)||Input.GetKey(KeyCode.RightShift);
+        if(Input.GetKeyDown(KeyCode.H))placementAngle=0f;
+        if(Input.GetKeyDown(KeyCode.V))placementAngle=90f;
+        if(Input.GetKeyDown(KeyCode.Q))placementAngle-=fine?1f:15f;
+        if(Input.GetKeyDown(KeyCode.E))placementAngle+=fine?1f:15f;
+        if(Input.GetKeyDown(KeyCode.Backspace))placementAngle=0f;
+        bool angleKey=Input.GetKeyDown(KeyCode.H)||Input.GetKeyDown(KeyCode.V)||Input.GetKeyDown(KeyCode.Q)||Input.GetKeyDown(KeyCode.E)||Input.GetKeyDown(KeyCode.Backspace);
         float scroll = Input.mouseScrollDelta.y;
         placementAngle += scroll * ((Input.GetKey(KeyCode.LeftShift) || Input.GetKey(KeyCode.RightShift)) ? 1f : 5f);
         if (!FindTargetHit(out placementHit))
         { previewShown = false; if (placementLine != null) placementLine.enabled = false; return; }
         bool click = Input.GetMouseButtonDown(0);
-        if (!click && scroll == 0f && Time.unscaledTime < nextPreviewTime) return;
+        if (!click && !angleKey && scroll == 0f && Time.unscaledTime < nextPreviewTime) return;
         nextPreviewTime = Time.unscaledTime + 0.12f;
         ITapeSurface surface;
         bool valid = controller.PreparePlacement(placementHit, placementAngle, out surface);
@@ -98,7 +105,7 @@ public class TapeDragController : MonoBehaviour
     {
         GUI.Box(new Rect(12, Screen.height - 60, Mathf.Min(700, Screen.width - 24), 48),
             controller != null && controller.IsAnimating ? controller.StateLabel + "，请等待动画结束" :
-            previewShown ? controller.PlacementMessage : "按住 Ctrl 指向表面预览；Ctrl + 左键粘贴/重新定位；Ctrl + 滚轮旋转（Shift 精调）");
+            previewShown ? controller.PlacementMessage + "\n角度 " + Mathf.Repeat(placementAngle,360f).ToString("F0") + "°；H横贴 / V竖贴 / Q、E旋转（Shift精调）" : "按住 Ctrl 指向表面预览；Ctrl + 左键粘贴/重新定位；Ctrl + 滚轮旋转（Shift 精调）");
     }
     void OnDestroy()
     {

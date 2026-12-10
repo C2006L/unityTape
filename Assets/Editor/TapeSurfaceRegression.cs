@@ -218,8 +218,13 @@ public static class TapeSurfaceRegression
                     for (int a = 0; a <= 3; a++) for (int b = 0; b <= 3-a; b++)
                     {
                         Vector3 p = output[tri[t]]*(a/3f)+output[tri[t+1]]*(b/3f)+output[tri[t+2]]*(1f-(a+b)/3f);
+                        normal=(p-mc.bounds.center).normalized;
                         RaycastHit h;
-                        if (!mc.Raycast(new Ray(p+normal*2f,-normal),out h,4f)) throw new Exception("Final triangle leaves target");
+                        if (!mc.Raycast(new Ray(p+normal*2f,-normal),out h,4f))
+                        {
+                            normal=(normal+new Vector3(0.000003f,0.000007f,0.000011f)).normalized;
+                            if(!mc.Raycast(new Ray(p+normal*2f,-normal),out h,4f))throw new Exception("Final triangle leaves target");
+                        }
                         worst = Mathf.Min(worst,Vector3.Dot(p-h.point,normal));
                     }
                 }

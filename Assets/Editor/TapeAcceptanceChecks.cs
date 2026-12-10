@@ -124,8 +124,8 @@ public static class TapeAcceptanceChecks
             Vector3 corner=ctrl.cubeSurface.TransformPoint(new Vector3(0.49f,0.49f,0.5f));
             Vector3 outward=ctrl.cubeSurface.forward;
             Require(box.Raycast(new Ray(corner+outward,-outward),out edge,2f),"Edge test ray missed");
-            ITapeSurface preview;Require(!ctrl.PreparePlacement(edge,0,out preview),"Unsafe box edge accepted");
-            report.AppendLine("PASS box edge rejected; unsafe irregular regions checked by surface regression");
+            ITapeSurface preview;Require(ctrl.PreparePlacement(edge,0,out preview),"Box edge wrap rejected");
+            report.AppendLine("PASS box edge wraps across faces; unsafe irregular regions checked by surface regression");
             report.AppendLine("PASS total: 3 required targets x 3 material cycles; blocked requests="+blockedRequests+"; geometry checkpoints="+geometryChecks);
             report.AppendLine("Checks use actual scene assets and 20 ms state steps. Visual screenshots are a separate check; no claim of exhaustive arbitrary-surface support.");
             Save();Debug.Log(report.ToString());
@@ -191,6 +191,7 @@ public static class TapeAcceptanceChecks
             {
                 Vector3 local=j==0?(vertices[a]+vertices[b]+vertices[c])/3f:j==1?(vertices[a]+vertices[b])*0.5f:j==2?(vertices[b]+vertices[c])*0.5f:(vertices[c]+vertices[a])*0.5f;
                 Vector3 p=ctrl.transform.TransformPoint(local);RaycastHit hit;
+                if(collider is MeshCollider)normal=(p-collider.bounds.center).normalized;
                 Require(collider.Raycast(new Ray(p+normal*2f,-normal),out hit,4f),"Contact projection missed: "+label);
                 min=Mathf.Min(min,Vector3.Dot(p-hit.point,normal));
             }

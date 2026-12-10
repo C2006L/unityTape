@@ -40,19 +40,7 @@ public partial class TapeDemoController
         {
             previewPlane.Setup(cubeSurface, hit.point + hit.normal * 0.0001f, hint, length, width);
             surface = previewPlane;
-            Vector3 center, faceNormal; surface.Sample(0.5f, 0.5f, out center, out faceNormal);
-            if (Vector3.Distance(center, hit.point) > 0.001f) previewValid = false;
-            BoxCollider box = cubeSurface.GetComponent<BoxCollider>();
-            if (box != null)
-            {
-                for (int i = 0; i < 4; i++)
-                {
-                    Vector3 p, n; surface.Sample(i / 2, i % 2, out p, out n);
-                    Vector3 q = box.transform.InverseTransformPoint(p) - box.center;
-                    Vector3 half = box.size * 0.5f + Vector3.one * 0.0001f;
-                    if (Mathf.Abs(q.x) > half.x || Mathf.Abs(q.y) > half.y || Mathf.Abs(q.z) > half.z) previewValid = false;
-                }
-            }
+
         }
         else if (BelongsTo(hit.transform, sphereSurface))
         { previewBall.Setup(sphereSurface, hit.point, hint, length, width); surface = previewBall; }

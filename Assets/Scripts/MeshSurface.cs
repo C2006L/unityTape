@@ -1,15 +1,16 @@
 using UnityEngine;
 
-// Fixed-direction local chart: preserves UV footprint and never uses ClosestPoint
-// on concave colliders. Corrections are measured on the actual render triangles.
+// Radial chart for closed, star-shaped irregular targets. Projects around the
+// silhouette instead of rejecting steep sides. Validates the actual render triangles.
 public class MeshSurface : ITapeSurface
 {
     public int segU = 96, segV = 24;
-    public float cacheMove = 0.001f, clearanceSafety = 1.05f, clearanceMax = 0.004f;
+    public float cacheMove = 0.001f, clearanceSafety = 1.05f, clearanceMax = 0.03f;
     public bool repairEnable = true, planarProjection = true, cellFixEnable = true, clearanceEnable = true;
     MeshCollider collider;
     Vector3 anchor, normal, lastProbe, lastHint;
     Vector3[] points;
+    Vector3 chartCenter;
     Matrix4x4 lastMatrix;
     float length, width;
     bool valid, explicitAnchor;
@@ -34,6 +35,7 @@ public class MeshSurface : ITapeSurface
     {
         MeshCollider mc = root != null ? root.GetComponentInChildren<MeshCollider>() : null;
         if (mc == null || !mc.enabled || mc.sharedMesh == null) { valid = false; return; }
+        if(stripLength>mc.bounds.size.magnitude*1.4f || stripWidth>mc.bounds.size.magnitude) { valid=false;FailureReason="胶布超过目标整体尺寸";return; }
         hint.Normalize();
         // Callers can overwrite legacy resolution fields before a cached Setup.
         // Restore the topology before returning so Sample keeps the correct stride.
@@ -41,6 +43,7 @@ public class MeshSurface : ITapeSurface
         if (valid && collider == mc && lastMatrix == mc.transform.localToWorldMatrix &&
             length == stripLength && width == stripWidth &&
             (lastProbe - probe).sqrMagnitude < 1e-8f && Vector3.Dot(lastHint, hint) > 0.99999f) return;
+        chartCenter = mc.bounds.center;
         valid = false; collider = mc; lastMatrix = mc.transform.localToWorldMatrix;
         lastProbe = probe; lastHint = hint; length = stripLength; width = stripWidth;
         segU = TapeStripMesh.SegLength; segV = TapeStripMesh.SegWidth;
@@ -71,11 +74,11 @@ public class MeshSurface : ITapeSurface
             Vector3 flat = anchor + tangent * ((i / (float)segU - 0.5f) * length)
                 + bitangent * ((j / (float)segV - 0.5f) * width);
             RaycastHit h;
-            if (!Cast(flat, normal, out h) || Vector3.Dot(h.normal, normal) < 0.15f)
+            if (!Cast(flat, flat-chartCenter, out h) || Vector3.Dot(h.normal, (h.point-chartCenter).normalized) < 0.05f)
             { FailureReason = "超出轮廓或跨越陡壁，请移动、旋转或减小尺寸"; return; }
             points[i * (segV + 1) + j] = h.point;
         }
-        for (int pass = 0; pass < 1; pass++)
+        for (int pass = 0; pass < 3; pass++)
         {
             float[] lift = new float[points.Length];
             for (int i = 0; i < segU; i++) for (int j = 0; j < segV; j++)
@@ -86,7 +89,7 @@ public class MeshSurface : ITapeSurface
             for (int k = 0; k < points.Length; k++)
             {
                 if (lift[k] <= 0f) continue;
-                points[k] += normal * lift[k]; lifted++; maxLift = Mathf.Max(maxLift, lift[k]);
+                points[k] += (points[k]-chartCenter).normalized * lift[k]; lifted++; maxLift = Mathf.Max(maxLift, lift[k]);
             }
         }
         for (int i = 0; i <= segU; i++) for (int j = 0; j <= segV; j++)
@@ -105,13 +108,14 @@ public class MeshSurface : ITapeSurface
         {
             Vector3 p = points[a] * (i * 0.25f) + points[b] * (j * 0.25f) + points[c] * (1f - (i + j) * 0.25f);
             RaycastHit h;
-            if (!Cast(p, normal, out h)) { FailureReason = "表面存在孔洞，无法完整贴合"; return false; }
-            push = Mathf.Max(push, Vector3.Dot(h.point - p, normal));
+            Vector3 outward=(p-chartCenter).normalized;
+            if (!Cast(p, outward, out h)) { FailureReason = "表面存在孔洞，无法完整贴合"; return false; }
+            push = Mathf.Max(push, Vector3.Dot(h.point - p, outward));
         }
         if (push > clearanceMax) { FailureReason = "局部凸起过陡，请调整位置或缩小胶布"; return false; }
         if (push > 0.00001f)
         {
-            push = push * clearanceSafety + 0.00005f;
+            push = push * Mathf.Max(1.2f,clearanceSafety) + 0.0001f;
             lift[a] = Mathf.Max(lift[a], push); lift[b] = Mathf.Max(lift[b], push); lift[c] = Mathf.Max(lift[c], push);
         }
         return true;
@@ -135,5 +139,6 @@ public class MeshSurface : ITapeSurface
         int a = i * (segV + 1) + j, b = a + 1, c = a + segV + 1, d = c + 1;
         p = s + t <= 1f ? points[a] * (1f - s - t) + points[c] * s + points[b] * t
             : points[d] * (s + t - 1f) + points[b] * (1f - s) + points[c] * (1f - t);
+        n=(p-chartCenter).normalized;
     }
 }

@@ -11,7 +11,7 @@ public static class TapeShape
                              Vector3[] freeWorld, float[] u, float[] v, float[] localX, Vector3[] verts,
                              float surfaceGap, float ramp, float progress,
                              float liftAngleDeg, float flyOffset, float length, float width,
-                             float pressDepth, TapeDetail detail)
+                             float pressDepth, TapeDetail detail, int[] cachedTriangles = null)
     {
         // 还没开始贴：原样画悬空形状（拖动时就是这一帧的位姿，卷曲已经烘进 freeWorld）
         if (surface == null || progress <= 0f)
@@ -43,6 +43,8 @@ public static class TapeShape
             verts[i] = worldToLocal.MultiplyPoint3x4(Vector3.Lerp(freeWorld[i], stick, k));
         }
 
+        PlaneSurface box = surface as PlaneSurface;
+        if(box!=null)box.ConstrainMesh(verts,worldToLocal,cachedTriangles??mesh.triangles);
         mesh.vertices = verts;
     }
 }
