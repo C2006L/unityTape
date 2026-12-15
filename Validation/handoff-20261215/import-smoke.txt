@@ -1,0 +1,5 @@
+PASS Unity 2022.3.62f3 import into independent Built-in/Input Manager project
+PASS runtime scripts compiled, no missing scene scripts
+PASS controller target/camera/material/outline references
+PASS 5 material slots have shaders
+PASS QuickOutline Resources, TMP Settings and irregular MeshCollider

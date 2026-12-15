@@ -1,0 +1,20 @@
+﻿胶布项目交接包验证（2026-12-15）
+
+已完成：
+- 最新外观修复和原自检记录已推送到 GitHub（运行代码基线 43c959d）。
+- Unity 2022.3.62f3 成功编译并导出运行资源包，99个资源路径 / 79个文件，21个运行脚本（含 Outline）。
+- 导出包中79个文件内容逐项与源工程一致；.meta 中的 GUID 保持一致。
+- 运行资源包不含本工程 Editor 工具、项目设置、Packages 配置或 QuickOutline 示例场景。
+- 在独立测试工程中实际导入该包；使用 Built-in 管线、传统 Input Manager 和必需 UGUI/TMP 依赖。
+- 导入后：无缺失场景脚本；主控制器目标、相机、材质及描边引用完整；5个材质槽着色器存在；QuickOutline Resources、TMP Settings 与不规则目标 MeshCollider 完整。
+- 导入后运行 TapeAppearanceChecks.Run 完整回归，通过跨棱/跨角、拖动姿态、三类物体×三种材质、粘贴/撕下/再生、精确定位、动画冲突及表面净距检查。
+- 最终检查批处理退出码0，未发现 C# 编译错误或托管异常。
+- 修正原导出菜单，排除 .git、UserSettings 等本机目录。
+- Build Settings 已加入并启用 Assets/Scenes/main.unity。
+
+范围：
+- 核心依赖为 TextMeshPro 3.0.7、UGUI 1.0.0 及 Unity 内置模块；独立测试没有安装原 manifest 中非必需的附加编辑器包。完整工程保留原 Packages 配置。
+- 这是导出资源在独立工程中的导入与回归验证，未在学长原工程内集成，未构建独立 EXE，未做新一轮人工录像或帧率基准。
+- 不规则曲面21组测试16组通过、5组安全拒绝；不保证孔洞、悬垂等任意复杂模型。
+- 原 selfcheck-20261215 是当时的历史快照；本次已补上构建场景、打包排除项及 GitHub 提交，交接说明取代旧脚本中的提交命名用法。
+- 完整工程 ZIP 按已推送提交的受 Git 管理文件生成，外层 manifest.json 记录最终提交号，SHA256SUMS.txt 记录交付文件校验值。

@@ -7,14 +7,14 @@ using UnityEngine;
 
 /// <summary>
 /// 菜单「Tape/导出提交包」：把整个工程压成 zip 放到工程上级目录（也就是人机交互\ 下），
-/// 排除 Library / Temp / Logs / obj / .vs / Build / Builds / _backup。
+/// 排除缓存、Git 历史、本机用户设置和构建产物。
 /// 不会自动执行，需要手动点。
 /// </summary>
 public static class TapeDemoPack
 {
     const string GroupNo = "05";                 // 组号，按需改
     const string DemoName = "胶布演示";
-    static readonly string[] ExcludedDirs = { "Library", "Temp", "Logs", "obj", ".vs", "Build", "Builds", "_backup" };
+    static readonly string[] ExcludedDirs = { "Library", "Temp", "Logs", "obj", ".vs", "Build", "Builds", "_backup", ".git", "UserSettings", ".idea", ".vscode", "MemoryCaptures", "Recordings" };
 
     [MenuItem("Tape/导出提交包")]
     static void Export()
@@ -90,7 +90,7 @@ public static class TapeDemoPack
         foreach (string d in Directory.GetDirectories(dir))
         {
             string name = Path.GetFileName(d);
-            if (Array.IndexOf(ExcludedDirs, name) >= 0) continue;
+            if (Array.Exists(ExcludedDirs, x => string.Equals(x, name, StringComparison.OrdinalIgnoreCase))) continue;
             Collect(d, files);
         }
     }

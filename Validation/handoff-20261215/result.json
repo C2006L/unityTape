@@ -1,0 +1,16 @@
+{
+  "unity": "2022.3.62f3",
+  "runtime_package_sha256": "c1e2c8cdedb96ad83a71850b45f6cb21477c87aaec0c7df47ea740b0e5d1669e",
+  "export_paths": 99,
+  "files_compared_with_source": 79,
+  "runtime_scripts": 21,
+  "batch_exit_code": 0,
+  "csharp_errors": [],
+  "independent_import": "PASS",
+  "complete_regression": "PASS",
+  "source_build_scene_enabled": true,
+  "limitations": [
+    "Built-in pipeline with traditional Input Manager; essential TMP/UGUI dependencies only.",
+    "No recipient project integration, standalone player build or performance benchmark."
+  ]
+}

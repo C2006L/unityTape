@@ -31,3 +31,7 @@ Unity 菜单提供：
 检查使用临时场景副本，完成后清理副本，不保存原主场景。已有报告和截图位于 `Validation/`。详细操作和修改说明见 `AcceptanceNotes.txt`、`DragMotionNotes.txt`、`SurfaceFixNotes.txt`。
 
 当前验证记录覆盖三类物体和三种材质的九轮循环、45处动画几何检查、1,440次冲突请求，以及拖动姿态稳定性检查。报告反映指定场景与测试位置，不代替对新导入模型的检查。
+
+## 发给协作者
+
+完整工程与运行资源包的导入方法、依赖及集成注意事项见 [HANDOFF.md](HANDOFF.md)。菜单 `Tape/导出学长移植资源包` 可生成仅含运行资源的 `.unitypackage`。最新外观优化说明见 `AppearanceNotes.txt`。
