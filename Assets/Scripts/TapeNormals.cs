@@ -45,4 +45,27 @@ public static class TapeNormals
             if (sum.sqrMagnitude > 1e-14f) normals[vIndex] = sum.normalized;
         }
     }
+    // Filter one sheet's lighting normals at a time. Positions, UVs and separate
+    // thickness walls remain untouched; process each sheet independently. Angular rejection retains folds.
+    public static void SmoothFront(Vector3[] normals, Vector3[] scratch, float strength, int firstVertex = 0)
+    {
+        strength=Mathf.Clamp01(strength);if(strength<=0f)return;
+        int nu=TapeStripMesh.SegLength+1,nv=TapeStripMesh.SegWidth+1;
+        for(int pass=0;pass<3;pass++)
+        {
+            for(int i=0;i<nu;i++)for(int j=0;j<nv;j++)
+            {
+                int k=i*nv+j;Vector3 center=normals[firstVertex+k],sum=center*3f;float weights=3f;
+                for(int di=-2;di<=2;di++)for(int dj=-2;dj<=2;dj++)
+                {
+                    int ii=i+di,jj=j+dj;if(ii<0||ii>=nu||jj<0||jj>=nv||(di==0&&dj==0))continue;
+                    Vector3 candidate=normals[firstVertex+ii*nv+jj];float alignment=Vector3.Dot(center,candidate);
+                    if(alignment<0.82f)continue;
+                    float w=1f/(1f+di*di+dj*dj);sum+=candidate*w;weights+=w;
+                }
+                scratch[k]=Vector3.Slerp(center,(sum/weights).normalized,strength*0.8f).normalized;
+            }
+            System.Array.Copy(scratch,0,normals,firstVertex,nu*nv);
+        }
+    }
 }

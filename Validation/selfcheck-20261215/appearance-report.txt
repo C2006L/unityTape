@@ -1,0 +1,2 @@
+PASS front normal variation: 39310.13 -> 3503.08; unit length; separate walls and sharp fold preserved
+PASS cross-edge/corner, free collision, drag, three-target material/fade/placement regressions

@@ -178,6 +178,8 @@ public static class TapeDemoAssets
                 imp.wrapMode = TextureWrapMode.Repeat;
                 imp.sRGBTexture = true;
                 imp.mipmapEnabled = true;
+            imp.filterMode = FilterMode.Trilinear;
+            imp.anisoLevel = 8;
                 imp.textureCompression = TextureImporterCompression.CompressedHQ;
                 imp.SaveAndReimport();
             }
@@ -336,6 +338,8 @@ public static class TapeDemoAssets
             imp.wrapMode = TextureWrapMode.Repeat;
             imp.sRGBTexture = true;
             imp.mipmapEnabled = true;
+            imp.filterMode = FilterMode.Trilinear;
+            imp.anisoLevel = 8;
             imp.textureCompression = TextureImporterCompression.CompressedHQ;
             imp.SaveAndReimport();
         }
@@ -363,6 +367,8 @@ public static class TapeDemoAssets
             imp.wrapMode = TextureWrapMode.Repeat;   // 无缝平铺
             imp.sRGBTexture = true;                  // 颜色贴图走 sRGB
             imp.mipmapEnabled = true;
+            imp.filterMode = FilterMode.Trilinear;
+            imp.anisoLevel = 8;
             imp.textureCompression = TextureImporterCompression.CompressedHQ;
             imp.SaveAndReimport();
         }

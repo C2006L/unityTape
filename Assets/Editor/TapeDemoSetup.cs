@@ -217,8 +217,10 @@ public static class TapeDemoSetup
                 TapeMaterialSwitcher switcher = TapeDemoSceneTools.Ensure<TapeMaterialSwitcher>(tapeGo);
                 switcher.materials = mats;
                 switcher.target = tapeRenderer;
-                // 每格 4cm：0.40m 长 → 10 格，0.15m 宽 → 3.75 格；UI 的倍数在此基础上放大
-                switcher.baseTiling = new Vector2(ctrl.length / 0.04f, ctrl.width / 0.04f);
+                // 各图案独立设置密度，UI 倍率在各自基准上叠加
+                switcher.baseTiling = new Vector2(3f,1.125f);
+                switcher.usePerMaterialTiling = true;
+                switcher.materialTilings = new[] { new Vector2(3f,1.125f), new Vector2(2f,0.75f), new Vector2(2.5f,0.9375f) };
                 ctrl.materialSwitcher = switcher;
                 Debug.Log("[Tape] Tape 已挂 TapeDemoController + TapeMaterialSwitcher，材质数组 " +
                           (mats == null ? 0 : mats.Length) + " 项，基准平铺=" + switcher.baseTiling);

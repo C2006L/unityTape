@@ -1,0 +1,1 @@
+PASS identical vertex positions for before/after; only normals and material tiling differ. Three per-material densities and x1.5 renderer tiling verified.

@@ -75,6 +75,12 @@ public partial class TapeDemoController
                         liftAngle, flyOffset, length, width, press, detail, tris);
         // 位置写完之后按几何重算法线：卷曲、贴合、撕起的明暗才会跟着形状变化
         TapeNormals.Apply(verts, tris, normalOffsets, normalList, normals);
+        if (target == (ITapeSurface)irregular)
+        {
+            float smoothing = DetailAmount();
+            TapeNormals.SmoothFront(normals, normalScratch, smoothing);
+            TapeNormals.SmoothFront(normals, normalScratch, smoothing, normalScratch.Length);
+        }
         mesh.normals = normals;
     }
 

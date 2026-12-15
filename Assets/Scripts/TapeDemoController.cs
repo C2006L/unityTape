@@ -102,6 +102,7 @@ public partial class TapeDemoController : MonoBehaviour
     Vector3[] baseVerts;      // 悬空时的本地标准形状
     Vector3[] freeWorld;      // 悬空形状的世界坐标（拖动与贴附起点都靠它）
     Vector3[] verts;
+    Vector3[] normalScratch;
     Vector3[] normals;
     float[] u;
     float[] v;
@@ -177,6 +178,7 @@ public partial class TapeDemoController : MonoBehaviour
         freeWorld = new Vector3[baseVerts.Length];
         verts = new Vector3[baseVerts.Length];
         normals = new Vector3[baseVerts.Length];
+        normalScratch = new Vector3[(TapeStripMesh.SegLength+1)*(TapeStripMesh.SegWidth+1)];
         localX = new float[baseVerts.Length];
         tris = mesh.triangles;
         TapeNormals.Prepare(tris, baseVerts.Length, out normalOffsets, out normalList);

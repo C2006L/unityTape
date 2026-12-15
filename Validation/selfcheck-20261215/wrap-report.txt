@@ -1,0 +1,3 @@
+PASS free strip collision: actual curled vertices moved outside box before adhesion
+PASS 72 rotated/nonuniform box edge and corner placements at 0/45/90 degrees; three adhesion phases, triangle centroids and edges outside solid
+PASS drag and full three-target regression

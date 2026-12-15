@@ -155,7 +155,7 @@ public static class TapeAcceptanceChecks
     static void CheckMaterial(TapeMaterialSwitcher s,int index)
     {
         Require(s.Index==index,"Material index did not change");Require(s.target.sharedMaterial.mainTexture==s.materials[index].mainTexture,"Renderer texture not updated");
-        Vector2 tiling=Vector2.Scale(s.baseTiling,Vector2.one*s.TilingMultiplier);
+        Vector2 tiling=s.EffectiveTiling;
         Require((s.target.sharedMaterial.mainTextureScale-tiling).sqrMagnitude<0.00001f,"Tiling not applied");
     }
     static void CheckControls(TapeUiPanel ui,TapeDemoController ctrl)

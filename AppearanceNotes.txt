@@ -1,0 +1,29 @@
+胶布表面格状明暗改善说明（2026-12-11）
+
+本轮仅修改显示法线和材质采样；没有修改防穿模高度场、贴合采样位置、网格顶点或 UV。
+
+1. 不规则曲面上的胶布正反两层分别平滑法线，不跨侧壁混合。
+   采用邻域角度过滤，保留明显折角；平滑在粘贴末段渐入、撕下初段渐出。
+   立方体跨棱几何与折角不参与此显示平滑。
+2. 三种材质使用独立的基础平铺密度：
+   条纹 3 × 1.125；格纹 2 × 0.75；圆点 2.5 × 0.9375。
+   界面的 ×1.0、×1.5、×2.0 继续在当前材质基础密度上叠加。
+3. 三种贴图保留 Repeat 与 Mip Maps，改用 Trilinear 和各向异性级别8。
+   不修改原始纹理图像；格纹材质自身设计的方格仍保留。
+4. Inspector 中 TapeMaterialSwitcher 的 Material Tilings 可以分别微调密度。
+   兼容字段 Base Tiling 在关闭 Use Per Material Tiling 时作为统一基准使用。
+   退出 Play 后调整并保存；更改在 Play 中测试时不会自动保存到场景。
+
+验证结果
+- synthetic 法线变化度由39310.13降至3503.08；这是专门构造的测试网格指标，不是画面改善百分比。
+- 验证法线保持单位长度，明显折角和独立侧壁不被混合。
+- 实际主场景渲染对比检查确认顶点位置未发生改变，并验证三材质和倍率设置。
+- 原有72个跨棱/跨角位置的三个动画阶段、悬空避碰、拖动和三类物体完整回归通过。
+- 报告 Validation/appearance-report.txt；对比图 Validation/appearance-before-after.png。
+
+使用
+退出 Play，等待编译；重新打开 Assets/Scenes/main.unity，进入 Play 观察。
+旧的已打开场景若仍沿用旧参数，可在 TapeMaterialSwitcher 中开启 Use Per Material Tiling 并检查三组 Material Tilings。
+
+这次改动旨在减轻格状明暗和高频条纹干扰，不承诺所有视距与极斜角下完全没有采样伪影。
+本次改动保存在本地，未推送 GitHub。备份在工作区 _backup/Tape_before_shading_fix。

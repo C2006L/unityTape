@@ -492,7 +492,12 @@ MonoBehaviour:
   - "\u6761\u7EB9"
   - "\u683C\u7EB9"
   - "\u5706\u70B9"
-  baseTiling: {x: 10, y: 3.7500002}
+  baseTiling: {x: 3, y: 1.125}
+  usePerMaterialTiling: 1
+  materialTilings:
+  - {x: 3, y: 1.125}
+  - {x: 2, y: 0.75}
+  - {x: 2.5, y: 0.9375}
   tilingMultiplier: 1
 --- !u!114 &178976411
 MonoBehaviour:

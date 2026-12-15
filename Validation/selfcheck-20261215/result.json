@@ -1,0 +1,20 @@
+{
+  "date": "2026-12-15",
+  "unity_version": "2022.3.62f3",
+  "batch_exit_success": true,
+  "compiler_errors": [],
+  "managed_exceptions": [],
+  "compiler_warnings": [],
+  "source_asset_content_mismatch": [],
+  "static_audit": {
+    "asset_guid_count": 123,
+    "duplicate_asset_guids": [],
+    "missing_asset_meta": [],
+    "unresolved_guid_references": [],
+    "manifest_lock_mismatch": []
+  },
+  "limits": [
+    "Runs use copied Assets in the established isolated test project; the original manifest/lock were statically checked, not reinstalled on a clean machine.",
+    "No standalone player build or frame-rate benchmark in this check."
+  ]
+}

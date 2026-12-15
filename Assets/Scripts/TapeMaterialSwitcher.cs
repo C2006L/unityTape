@@ -1,8 +1,8 @@
 using UnityEngine;
 
 /// <summary>
-/// 管「三套材质切换」：按下标取材质，切的时候不改平铺倍率，图案密度始终一致。
-/// 平铺 = baseTiling × tilingMultiplier，两者都在 Inspector 可改，运行时可调。
+/// 管「三套材质切换」：按下标取材质，切换时保留 UI 平铺倍率，各材质采用独立图案密度。
+/// 平铺 = CurrentBaseTiling × tilingMultiplier，两者都在 Inspector 可改，运行时可调。
 /// </summary>
 public class TapeMaterialSwitcher : MonoBehaviour
 {
@@ -11,7 +11,15 @@ public class TapeMaterialSwitcher : MonoBehaviour
     public string[] displayNames = { "条纹", "格纹", "圆点" };   // UI 上显示的名字
 
     [Header("平铺（图案密度）")]
-    public Vector2 baseTiling = new Vector2(10f, 3.75f);   // 0.40×0.15 m，每格 4cm → 10×3.75
+    public Vector2 baseTiling = new Vector2(3f, 1.125f);   // 旧接口保留，关闭分材质密度时使用
+    [Tooltip("按材质分别设置密度，避免细条纹在远景产生格状干扰")]
+    public bool usePerMaterialTiling = true;
+    public Vector2[] materialTilings = { new Vector2(3f,1.125f), new Vector2(2f,0.75f), new Vector2(2.5f,0.9375f) };
+    public Vector2 CurrentBaseTiling
+    {
+        get { return usePerMaterialTiling && materialTilings != null && index < materialTilings.Length && materialTilings[index].x > 0f && materialTilings[index].y > 0f ? materialTilings[index] : baseTiling; }
+    }
+    public Vector2 EffectiveTiling { get { return CurrentBaseTiling * tilingMultiplier; } }
     public float tilingMultiplier = 1f;                    // 1.0 / 1.5 / 2.0 三档，运行时由 UI 调
 
     public event System.Action onChanged;    // 任何一次材质/平铺变化后触发，供 UI 刷新
@@ -73,7 +81,7 @@ public class TapeMaterialSwitcher : MonoBehaviour
             else DestroyImmediate(current);
         }
         current = new Material(materials[index]);
-        current.mainTextureScale = baseTiling * tilingMultiplier;   // 永远由基准×倍率算，不会随材质漂移
+        current.mainTextureScale = EffectiveTiling;   // 每种材质独立基准，保留 UI 倍率
         current.mainTextureOffset = Vector2.zero;
         target.sharedMaterial = current;
         SetAlpha(alpha);
